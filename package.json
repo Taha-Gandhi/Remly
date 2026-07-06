@@ -1,0 +1,19 @@
+{
+  "name": "remly",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remly: a location-based social memory network.",
+  "workspaces": [
+    "apps/api",
+    "apps/mobile"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace apps/api run dev",
+    "dev:mobile": "npm --workspace apps/mobile run start",
+    "lint": "npm --workspaces run lint",
+    "typecheck": "npm --workspaces run typecheck"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
