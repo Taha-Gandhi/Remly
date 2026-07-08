@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, type Request } from "express";
 import { z } from "zod";
 import { supabaseAdmin } from "../config/supabase.js";
 import { requireAuth, type AuthenticatedRequest } from "../middleware/auth.js";
@@ -10,7 +10,7 @@ const commentSchema = z.object({
   parent_comment_id: z.string().uuid().optional()
 });
 
-commentRouter.get("/", async (req, res, next) => {
+commentRouter.get("/", async (req: Request<{ memoryId: string }>, res, next) => {
   try {
     const { data, error } = await supabaseAdmin
       .from("comments")
@@ -24,7 +24,7 @@ commentRouter.get("/", async (req, res, next) => {
   }
 });
 
-commentRouter.post("/", requireAuth, async (req: AuthenticatedRequest, res, next) => {
+commentRouter.post("/", requireAuth, async (req: AuthenticatedRequest & Request<{ memoryId: string }>, res, next) => {
   try {
     const payload = commentSchema.parse(req.body);
     const { data, error } = await supabaseAdmin

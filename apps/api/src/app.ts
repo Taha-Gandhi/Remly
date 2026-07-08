@@ -23,6 +23,13 @@ export function createApp() {
   app.use(express.json({ limit: "10mb" }));
   app.use(morgan(env.NODE_ENV === "production" ? "combined" : "dev"));
 
+  app.get("/", (_req, res) => {
+    res.json({
+      service: "remly-api",
+      status: "running",
+      health: "/health"
+    });
+  });
   app.get("/health", (_req, res) => {
     res.json({ status: "ok", service: "remly-api" });
   });
